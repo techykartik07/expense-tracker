@@ -19,7 +19,11 @@ def save_expenses():
 
 def add_expense():
     name = input("What did you buy? ")
-    amount = float(input("Amount of the item bought: "))
+    try:
+        amount = float(input("Amount of the item bought: "))
+    except ValueError:
+        print("enter a valid input!")
+        return
     items.append(name)
     amounts.append(amount)
     save_expenses()
@@ -33,7 +37,11 @@ def list_expenses():
 
 def delete_expenses():
     list_expenses()
-    number = int(input("enter number to delete:"))
+    try:
+        number = int(input("enter number to delete:"))
+    except ValueError:
+        print("enter a valid input!")
+        return
     if 1 <= number <= len(items):
         index = number - 1
         items.pop(index)
